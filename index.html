@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Viel Mendez</title>
+    <link rel="icon" href="../img/iconVal.jpg">
+    <style>
+        * {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+.heart-background {
+    width: 100%;
+    min-height: 100vh;
+    background-color: black;
+    justify-content: center;
+    display: flex;
+    z-index: 0;
+    top: 0;
+    align-items: center;
+    left: 0;
+    visibility: visible;
+}
+
+.heart-background img {
+    animation:  falling .5s ease-in-out infinite;
+    position: fixed;
+}
+
+@keyframes falling {
+    0% { opacity: 0; transform: scaleX(5px); top: -100%; }
+    50% { opacity: 1; transform: scaleX(10px); top: 100%; }
+    100% { opacity: 1; transform: scaleX(15px); top: 100%; }
+}
+
+.card {
+    color: rgb(194, 3, 3);
+    width: 500px;
+    height: 360px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    z-index: 100;
+    position: relative;
+    font-size: 1.3rem;
+    padding: 20px;
+    border-radius: 20px;
+    animation: show 6s ease-in-out forwards;
+    box-shadow: 0px 0px 100px 50px red;
+    visibility: visible;
+}
+
+.card img {
+    animation: popUp 10s ease-in-out forwards;
+    position: relative;
+    width: 100px;
+    height: 100px;
+    padding-top: 10px;
+    z-index: 100;
+    color: transparent;
+}
+
+.card button {
+    margin-top: 80px;
+    z-index: 1000;
+    cursor: pointer;
+    height: 50px;
+    width: 250px;
+    border-radius: 20px;
+    border-style: none;
+    background: linear-gradient(45deg, red, orange, yellow);
+    color: white;
+    font-size: 1.1rem;
+    animation: flow 3s ease-in-out forwards;
+    font-weight: 600;
+}
+
+.card button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(255, 100, 0, 0.4);
+    filter: brightness(1.1);
+}
+.card h1 {
+    text-shadow: 1px 2px 5px red;
+}
+
+@keyframes popUp {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(3);
+    }
+}
+
+@keyframes flow {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes show {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(360deg);
+    }
+}
+
+/* SECOND CARD */
+.message-card {
+    width: 500px;
+    min-height: 500px;
+    display: flex;
+    background-color: rgb(253, 253, 253);
+    color:  rgb(0, 0, 0);
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    top: 50%;
+    left: 50%;
+    align-items: center;
+    text-align: center;
+    border-radius: 20px;
+    z-index: 1000;
+    transform: translate(-50%, -50%) scale(0);
+    transition: all 1.5s ease-in-out;
+}
+.message-card button {
+    margin-top: 80px;
+    z-index: 1000;
+    cursor: pointer;
+    height: 50px;
+    width: 250px;
+    border-radius: 20px;
+    border-style: none;
+    background: linear-gradient(45deg, red, orange, yellow);
+    color: white;
+    font-size: 1.1rem;
+    animation: flow 3s ease-in-out forwards;
+    font-weight: 600;
+}
+
+h2 {
+    text-shadow: 1px 4px 10px  red;
+    font-size: 50px;
+}
+
+p {
+    font-size: 1.5rem;
+    margin-top: 16px;
+    font-style: italic;
+}
+
+.message-card button {
+    margin-top: 10px;
+}
+
+.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1) rotate(360deg);
+}
+
+.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+}
+
+.image-card {
+    width: 100%;
+    min-height: 100vh;
+    background-color: black;
+    top:  50%;
+    left: 50%;
+
+    transform: translate(-100%, -100%) scale(0);
+    transition: all 1.5s ease-in-out;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    
+    z-index: 2000;
+    visibility: hidden;
+}
+.image-card img {
+    position: fixed;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.3);
+    animation: floatImages 10s ease-in-out infinite;
+}
+.image-card.show {
+    display: flex;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    position: fixed;
+    visibility: visible;
+}
+.image-card h1 {
+    font-size: 8.5rem;
+    color: white;
+    animation: pop 5s ease-in-out forwards;
+    text-align: center;
+    text-shadow: 1px 52px 10px red;
+    z-index: 1000;
+}
+@keyframes floatImages {
+    0% {
+        transform: translateY(0vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+    <div class="heart-background" id="heart-background">
+        <div class="card"> 
+            <h1>Happy Valentine's baby Viel!</h1>
+            <img src="img/flower.png" alt="Flower">
+            <button type="button" id="btn-animate" onclick="OpenCard()">Open Me</button>
+        </div>
+
+        <div class="message-card" id="message-card">
+            <h2>Happy valentines, Viel ko!</h2>
+            <p>
+                Hello, ganda, happy valentines! Mahal na mahal kita kahit inaaway mo ako sa di alam na dahilan.
+                Busy tayo these past few days babe and willing naman ako i-treat ka, minsan lang naman ako mang treat tapos ayaw mo pa.
+                Sad lang aku babe cause parang ayaw mo makipag kita sa akin, and I'm trying to plan naman kahit papaano, kahit hindi sa mahal.
+                Love you babe, naiintindihan kita, pero di naman natin control yung schedule natin sa school, and ang mahalaga naman is gumagawa
+                tayo ng plan para makapag kita.
+            </p>
+            <p>
+                love kita palagi, sungit. Happy heart's day, mahal kita forever, and sana gano'n ka rin babe ko!
+            </p>
+
+            <button type="button" onclick="showImages()">Open Me</button>
+        </div>
+    </div>
+
+    <div class="image-card" id="image-card">
+            <h1>LET'S DATE WHEN U'R FREE! LOVE YOU BABE</h1>
+    </div>
+
+    <script>
+        function bgHearts() {
+    const bg = document.getElementById('heart-background');
+
+    for (var i = 0; i < 150; i++) {
+        const hearts = document.createElement('img');
+        hearts.classList.add('hearts');
+        hearts.style.width = '70px';
+        hearts.style.height = '70px';
+        hearts.style.left = Math.random() * 100 + '%';
+        hearts.style.top = Math.random() * 100 + '%';
+
+        hearts.src = 'img/heartssss.png';
+
+        hearts.style.animationDuration = (Math.random() * 10 + 5) + 's';
+        hearts.style.animationDelay = Math.random() * 1 + 's';
+        
+        bg.appendChild(hearts);
+    }
+}
+
+function OpenCard() {
+    const card = document.getElementById('message-card');
+    const closeCard = document.getElementById('card');
+
+    card.classList.add('show');
+    closeCard.classList.remove('hidden');
+}
+
+function showImages() {
+    const imgList = [
+        'img/1.jpg',
+        'img/2.jpg',
+        'img/3.jpg',
+        'img/4.jpg',
+        'img/5.jpg',
+        'img/6.jpg',
+        'img/7.jpg',
+        'img/8.jpg',
+        'img/9.jpg',
+        'img/10.jpg'
+    ];
+    const bg = document.getElementById('heart-background');
+    const showNow = document.getElementById('image-card');
+
+    bg.classList.add('hidden');
+    
+    showNow.classList.add('show');
+
+    for (let i = 0; i < 50; i++) {
+        const img = document.createElement('img');
+                
+        // Randomly select an image from the list
+        const randomImg = imgList[Math.floor(Math.random() * imgList.length)];
+        img.src = randomImg;
+                
+        // Random size
+        const size =  100; 
+        img.style.width = size + 'px';
+        img.style.height = size + 'px';
+                
+        // Random position
+        img.style.left = Math.random() * 100 + '%';
+        img.style.top = '-100px'
+                
+        // Random animation timing
+        img.style.animation = 'floatImages ' + (Math.random() * 10 + 5) + 's ease-in-out infinite';
+        img.style.animationDelay = Math.random() * 5 + 's';
+                
+        showNow.appendChild(img);
+    }
+
+}
+
+window.onload = function() {
+    bgHearts();
+}
+    </script>
+</body>
+</html>
